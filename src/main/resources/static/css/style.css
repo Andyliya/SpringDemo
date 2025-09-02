@@ -1,0 +1,269 @@
+/* 基础样式重置与全局配置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* 平滑滚动 */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft Yahei", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #374151; /* 正文主色：柔和深灰 */
+    background-color: #f9fafb; /* 页面背景：浅灰 */
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* 居中布局 */
+}
+
+/* 头部样式 */
+.header {
+    margin-bottom: 40px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.header-desc {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+/* 章节样式 */
+.section {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: #111827;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    font-size: 1.4rem;
+    color: #2563eb; /* 三级标题主色 */
+    margin: 25px 0 15px;
+}
+
+.section-thirdtitle {
+    font-size: 1.2rem;
+    color: #111827;
+    margin: 20px 0 12px;
+}
+
+/* 链接样式 */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+a.absent {
+    color: #dc2626; /* 失效链接：红色警示 */
+}
+
+/* 代码相关样式：行间块核心需求 */
+code {
+    display: inline-block;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.95rem;
+    color: #111827;
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin: 0 2px;
+    vertical-align: middle;
+}
+
+/* 代码块样式（依赖 github-dark.min.css 增强高亮） */
+pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #f9fafb;
+    background-color: #1f2937;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    overflow-x: auto;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    position: relative; /* 为复制按钮定位 */
+}
+
+pre code {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+}
+
+/* 列表样式 */
+.list-ordered, .list-unordered {
+    padding-left: 2.5rem;
+    margin: 15px 0;
+}
+
+.list-ordered li, .list-unordered li {
+    margin-bottom: 8px;
+}
+
+.list-ordered .list-ordered,
+.list-ordered .list-unordered,
+.list-unordered .list-ordered,
+.list-unordered .list-unordered {
+    margin: 8px 0;
+    padding-left: 1.5rem;
+}
+
+/* 引用块样式 */
+blockquote {
+    border-left: 4px solid #2563eb;
+    background-color: #eff6ff;
+    color: #1e40af;
+    padding: 15px 20px;
+    border-radius: 0 6px 6px 0;
+    margin: 20px 0;
+}
+
+/* 表格样式（如需使用可保留） */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #111827;
+}
+
+tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+tr:nth-child(odd) {
+    background-color: #f9fafb;
+}
+
+tr:hover {
+    background-color: #f3f4f6;
+    transition: background-color 0.3s ease;
+}
+
+/* 分割线样式（如需使用可保留） */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #e5e7eb;
+    margin: 30px 0;
+}
+
+/* 图片样式 */
+.screenshot-container {
+    margin: 20px 0;
+}
+
+.screenshot {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* 锚点样式优化 */
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA09pVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoMTMuMCAyMDEyMDMwNS5tLjQxNSAyMDEyLzAzLzA1OjIxOjAwOjAwKSAgKE1hY2ludG9zaCkiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6OUM2NjlDQjI4ODBGMTFFMTg1ODlEODNERDJBRjUwQTQiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6OUM2NjlDQjM4ODBGMTFFMTg1ODlEODNERDJBRjUwQTQiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo5QzY2OUNCMDg4MEYxMUUxODU4OUQ4M0REMkFGNTBBNCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo5QzY2OUNCMTg4MEYxMUUxODU4OUQ4M0REMkFGNTBBNCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PsQhXeAAAABfSURBVHjaYvz//z8DJYCRUgMYQAbAMBQIAvEqkBQWXI6sHqwHiwG70TTBxGaiWwjCTGgOUgJiF1J8wMRAIUA34B4Q76HUBelAfJYSA0CuMIEaRP8wGIkGMA54bgQIMACAmkXJi0hKJQAAAABJRU5ErkJggg==) no-repeat 10px center;
+    text-decoration: none;
+}
+
+a.anchor {
+    display: block;
+    padding-left: 30px;
+    margin-left: -30px;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+}
+
+/* 响应式适配：移动端优化 */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .section-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .section-thirdtitle {
+        font-size: 1.1rem;
+    }
+
+    .list-ordered, .list-unordered {
+        padding-left: 1.8rem;
+    }
+
+    pre {
+        padding: 12px;
+    }
+
+    .logo {
+        width: 120px;
+    }
+
+    .header-desc {
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,101 @@
+##----索引操作----
+#增修
+PUT /demo
+{
+  "mappings": {
+    "properties": {
+      "name": {
+        "type": "text"
+        ##keyword:不能被分词,"index": false,不能被索引
+      },
+      "age": {
+        "type": "long",
+        "index": false
+      },
+      "info": {
+        "type": "object",
+        "properties": {
+          "des": {
+            "type": "text",
+            "analyzer": "ik_smart",
+            "index": false
+          },
+          "tel": {
+            "type": "keyword",
+            "index": false
+          }
+        }
+      }
+    }
+  }
+}
+GET /demo
+GET /_cat/indices?v
+DELETE /demo
+
+
+##----数据操作----
+#增修
+PUT /demo/_doc/6
+{
+  "name": {
+    "first": "d",
+    "secpnd": "d"
+  },
+  "info": "d",
+  "email": "291@164.com"
+}
+GET /demo/_search
+GET /demo/_doc/1
+##检索
+GET /demo/_search
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "match_phrase": {
+            "name": "o1"
+          }
+        }
+      ],
+      "filter": {
+        "range": {
+          "age": {
+            "gt": 18
+          }
+        }
+      }
+    }
+  },
+  "from": 0,
+  "size": 4,
+  "sort": {
+    "age": {
+      "order": "desc"
+    }
+  },
+  "highlight": {
+    "fields": {
+      "name": {
+      }
+    }
+  },
+  "aggs": {
+    "tel_group": {
+      "terms": {
+        ##"terms": 分组,avg平均,
+        "field": "age"
+      }
+    }
+  }
+}
+
+POST user/_search
+{
+  "query": {
+    "bool": {
+      "must": []
+    }
+  }
+}
